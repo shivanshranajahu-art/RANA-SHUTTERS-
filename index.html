@@ -11,8 +11,754 @@
       content="55 years of experience making rolling shutters, iron gates, railings and custom ironwork in Jahu, Himachal Pradesh. Request a free quote."
     />
     <meta name="theme-color" content="#111616" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
+    <style>
+:root {
+  --gold: #f4c36e;
+  --ink: #121719;
+  --paper: #f8f6f1;
+  --line: #83817a55;
+  scroll-behavior: smooth;
+  scroll-padding-top: 74px;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+blockquote {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.6 Arial,
+    sans-serif;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+a,
+button,
+img {
+  transition: 0.3s;
+}
+:focus-visible {
+  outline: 3px solid #509ae9;
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(87%, 1280px);
+  margin: auto;
+}
+.row,
+.actions,
+nav,
+.brand,
+.btn,
+.trust,
+.trust > *:not(.round),
+.controls,
+#filters {
+  display: flex;
+  align-items: center;
+}
+.row {
+  justify-content: space-between;
+}
+header {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  color: white;
+  border-bottom: 1px solid #ffffff30;
+  background: linear-gradient(#060a0fc4, transparent);
+  transition: 0.3s;
+}
+header.solid,
+header.open,
+#why-us,
+#contact,
+footer {
+  background: var(--ink);
+  color: white;
+}
+header .row {
+  height: 86px;
+  transition: 0.3s;
+}
+.solid .row {
+  height: 72px;
+}
+.brand {
+  gap: 10px;
+  font: bold 26px/0.95 Arial;
+  letter-spacing: 2px;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+.brand svg {
+  width: 43px;
+  color: var(--gold);
+}
+nav {
+  gap: clamp(22px, 3vw, 52px);
+  font-size: 15px;
+}
+nav a {
+  position: relative;
+  padding: 10px 0;
+}
+nav a:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: 0.3s;
+}
+nav a.active:after,
+nav a:hover:after {
+  transform: scaleX(1);
+}
+nav a.active,
+nav a:hover,
+em,
+.map,
+#status,
+.trust svg {
+  color: var(--gold);
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  gap: 14px;
+  background: var(--gold);
+  color: #15181a;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: bold 15px Arial;
+  min-height: 54px;
+  padding: 0 25px;
+}
+.btn svg,
+.trust svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.call {
+  min-height: 45px;
+  padding: 0 21px;
+  gap: 10px;
+}
+.outline {
+  color: white;
+  background: #14171955;
+  border-color: #ffffff80;
+}
+.btn:hover,
+.round:hover {
+  background: #ffda94;
+  color: black;
+  transform: translateY(-2px);
+}
+#menu {
+  display: none;
+}
+#home {
+  min-height: clamp(690px, 92svh, 950px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #14191e;
+}
+.hero,
+#home:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  object-position: 62% center;
+}
+#home:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #060b10ed, #080e15ac 35%, transparent 75%),
+    linear-gradient(transparent 60%, #090e13f5);
+}
+.intro {
+  padding: 145px 0 72px;
+  animation: enter 0.8s both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: bold 12px Arial;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: #926021;
+}
+.label:before {
+  content: "";
+  width: 39px;
+  height: 2px;
+  background: currentColor;
+}
+#home .label,
+.split .label {
+  color: var(--gold);
+}
+h1,
+h2 {
+  font:
+    normal clamp(42px, 4.25vw, 70px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(76px, 7.7vw, 128px);
+  margin: 20px 0 14px;
+}
+.intro h2 {
+  font: 500 clamp(22px, 2vw, 34px)/1.25 Arial;
+  letter-spacing: -0.025em;
+}
+p {
+  color: #535b5d;
+}
+.intro p,
+.split p {
+  max-width: 490px;
+  margin: 20px 0 32px;
+  color: #dedfdf;
+  font-size: 18px;
+}
+.actions {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.trust {
+  margin: 0 auto;
+  padding: 29px 0 36px;
+  border-top: 1px solid #ffffff42;
+  gap: 4vw;
+}
+.trust > *:not(.round) {
+  gap: 14px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+.trust svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.4;
+}
+.trust small {
+  display: block;
+  font-weight: 400;
+  color: #dadada;
+  margin-top: 4px;
+}
+.round,
+.close {
+  display: grid;
+  place-items: center;
+  border: 1px solid #8888;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font: 23px Arial;
+}
+.trust .round {
+  margin-left: auto;
+  border-color: #ffffff80;
+}
+.block {
+  padding-block: 90px;
+}
+.heading,
+.split h2 {
+  margin: 16px 0 36px;
+}
+.heading {
+  gap: 24px;
+  flex-wrap: wrap;
+}
+#filters,
+.controls {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#filters button {
+  font-size: 14px;
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  border-radius: 30px;
+}
+#filters button:is([aria-pressed="true"], :hover),
+#write {
+  background: var(--ink);
+  color: white;
+}
+#gallery,
+#quotes,
+.split {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.card {
+  text-align: left;
+  font: normal clamp(19px, 1.6vw, 26px) Georgia;
+  animation: enter 0.45s both;
+}
+.card div {
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 1.08;
+  object-fit: cover;
+  display: block;
+  transition: 0.6s;
+}
+.card:hover img {
+  transform: scale(1.07);
+}
+.card span {
+  float: right;
+  color: #916020;
+  font: 20px Arial;
+}
+.note,
+form small,
+output {
+  display: block;
+  font-size: 13px;
+  margin-top: 20px;
+}
+.split {
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.split > img {
+  width: 100%;
+  height: 100%;
+  max-height: 610px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+  color: #ccc;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  color: white;
+  font-weight: bold;
+}
+summary:after {
+  content: "+";
+  float: right;
+  color: var(--gold);
+}
+details[open] summary {
+  margin-bottom: 8px;
+}
+details[open] summary:after {
+  content: "−";
+}
+#quotes {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 28px;
+}
+blockquote {
+  padding: 28px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #ddd9d1;
+  animation: enter 0.35s both;
+}
+blockquote strong {
+  color: #b27618;
+  letter-spacing: 4px;
+}
+blockquote p {
+  margin: 16px 0 24px;
+  font: 20px/1.5 Georgia;
+}
+blockquote small,
+address a {
+  display: block;
+}
+address {
+  font: 20px/1.8 Arial;
+  margin-bottom: 24px;
+}
+address a:hover,
+.map:hover,
+footer a:hover {
+  text-decoration: underline;
+}
+form {
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--paper);
+}
+#quote,
+.pad {
+  padding: clamp(22px, 3vw, 46px);
+}
+h3 {
+  font: normal 32px/1.15 Georgia;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+label,
+legend {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 13px 0 5px;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  border-radius: 6px;
+  background: white;
+  padding: 11px 13px;
+  font: 16px Arial;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  color: inherit;
+}
+form .actions {
+  margin-top: 18px;
+}
+form .btn {
+  flex: 1;
+  background: var(--ink);
+  color: white;
+  padding: 0 14px;
+}
+form .outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+  font-size: 14px;
+}
+dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  width: min(92%, 510px);
+  max-height: 90svh;
+  color: var(--ink);
+  background: var(--paper);
+}
+dialog[open] {
+  animation: enter 0.25s both;
+}
+dialog::backdrop {
+  background: #070b10be;
+  backdrop-filter: blur(6px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: white;
+  width: 37px;
+  height: 37px;
+}
+#photo {
+  width: 100%;
+  height: clamp(160px, 34svh, 340px);
+  display: block;
+  object-fit: cover;
+}
+ul {
+  padding-left: 20px;
+  margin: 15px 0 24px;
+}
+fieldset {
+  border: 0;
+  margin: 15px 0 0;
+  padding: 0;
+}
+fieldset label {
+  display: inline-block;
+  position: relative;
+  font-size: 30px;
+  line-height: 1.2;
+  cursor: pointer;
+  margin: 0 5px 0 0;
+  color: #bfc0bb;
+}
+fieldset input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+fieldset label:has(:checked),
+fieldset label:has(~ label :checked) {
+  color: #b57408;
+}
+fieldset label:focus-within {
+  outline: 2px solid #916020;
+}
+output {
+  margin: 0 0 14px;
+  text-align: right;
+}
+@media (max-width: 1000px) {
+  #gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #quotes {
+    grid-template-columns: 1fr 1fr;
+  }
+  blockquote:nth-child(3) {
+    display: none;
+  }
+  .split {
+    gap: 5%;
+  }
+  .wrap {
+    width: 90%;
+  }
+}
+@media (max-width: 800px) {
+  header .row,
+  .solid .row {
+    height: 70px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 16px 5% 30px;
+    background: var(--ink);
+  }
+  .open nav {
+    display: grid;
+    gap: 6px;
+  }
+  #menu {
+    display: block;
+    font-size: 23px;
+    margin-left: 18px;
+  }
+  .call {
+    margin-left: auto;
+    min-height: 39px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .brand small {
+    font-size: 8px;
+    letter-spacing: 2.3px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .split > img {
+    height: 310px;
+  }
+  .block {
+    padding-block: 58px;
+  }
+  .trust .round {
+    display: none;
+  }
+  .trust {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .trust > *:not(.round) {
+    font-size: 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 620px) {
+  #home {
+    min-height: max(720px, 93svh);
+  }
+  .hero {
+    object-position: 79% center;
+    height: 54%;
+  }
+  #home:after {
+    background: linear-gradient(
+      #070c1380,
+      transparent 18%,
+      #0c111648 29%,
+      #0c1116 53%
+    );
+  }
+  .intro {
+    padding: 0;
+    margin: auto auto 32px;
+    padding-top: clamp(235px, 34svh, 380px);
+  }
+  .label {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+  }
+  h1 {
+    font-size: 13.4vw;
+    margin: 15px 0;
+  }
+  .intro h2 {
+    font-size: clamp(17px, 4.9vw, 23px);
+  }
+  .intro p,
+  .split p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 14px 0 24px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions .btn {
+    font-size: 13px;
+    min-height: 48px;
+    padding: 0 8px;
+    gap: 5px;
+    flex: auto;
+  }
+  .trust {
+    padding: 21px 0 25px;
+  }
+  .trust > *:not(.round) {
+    flex-direction: column;
+    text-align: center;
+    font-size: 12px;
+  }
+  .trust svg {
+    width: 25px;
+    height: 25px;
+  }
+  .trust small {
+    font-size: 10px;
+  }
+  #filters {
+    gap: 5px;
+  }
+  #filters button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  #gallery {
+    gap: 22px 12px;
+  }
+  .card {
+    font-size: 17px;
+  }
+  .card span {
+    font-size: 14px;
+  }
+  #quotes {
+    grid-template-columns: 1fr;
+  }
+  blockquote:nth-child(2) {
+    display: none;
+  }
+  .heading {
+    margin-bottom: 24px;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .call svg,
+  .intro .btn svg,
+  .card span {
+    display: none;
+  }
+  .trust > *:not(.round) {
+    font-size: 11px;
+  }
+  #filters button {
+    padding: 6px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  html:root {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}
+
+</style>
+    
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -58,7 +804,7 @@
       <section id="home">
         <img
           class="hero"
-          src="assets/hero.webp"
+          src="hero.webp"
           alt="Illustration of a charcoal rolling shutter at a hillside home"
           fetchpriority="high"
         />
@@ -118,7 +864,7 @@
       <section id="why-us">
         <div class="wrap block split">
           <img
-            src="assets/item7.webp"
+            src="item7.webp"
             loading="lazy"
             alt="Illustration of a welder at work"
           />
@@ -280,5 +1026,297 @@
         >
       </form>
     </dialog>
-  </body>
+  <script>
+const testimonials = [
+  {
+    name: "Ramesh Thakur",
+    location: "Bilaspur, HP",
+    stars: 5,
+    product: "Rolling Shutters",
+    text: "Got my shop shutters made by Rana Shutters 10 years ago. They still work like new! The quality is unmatched in the entire district. Highly recommend to everyone.",
+    date: "January 2025",
+    avatar: "RT",
+  },
+  {
+    name: "Sunita Devi",
+    location: "Jahu, HP",
+    stars: 5,
+    product: "Gates",
+    text: "Beautiful iron gate for our home entrance. The design work is extraordinary and the lifetime warranty gave us complete peace of mind. Family business you can truly trust.",
+    date: "March 2025",
+    avatar: "SD",
+  },
+  {
+    name: "Vikram Singh",
+    location: "Mandi, HP",
+    stars: 5,
+    product: "Railings",
+    text: "Ordered railings for our new house staircase. The finishing is excellent and they completed the work ahead of schedule. Fair pricing and honest dealing.",
+    date: "February 2025",
+    avatar: "VS",
+  },
+  {
+    name: "Priya Sharma",
+    location: "Hamirpur, HP",
+    stars: 5,
+    product: "Kanchi Gates",
+    text: "The Kanchi gate they built for our farmhouse looks absolutely regal. Heavy-duty construction and the craftsmanship is something you rarely see these days.",
+    date: "April 2025",
+    avatar: "PS",
+  },
+  {
+    name: "Mohan Lal",
+    location: "Una, HP",
+    stars: 5,
+    product: "Water Tank Stands",
+    text: "Very sturdy water tank stand. It has been holding our 5000L tank for 3 years without any issues. Galvanizing quality is top-notch. Will definitely order again.",
+    date: "December 2024",
+    avatar: "ML",
+  },
+  {
+    name: "Anita Verma",
+    location: "Solan, HP",
+    stars: 5,
+    product: "Design Shutters",
+    text: "The design shutter for my boutique is a showstopper! People stop and ask me where I got it made. Rana Shutters is absolutely the best in business. 10/10!",
+    date: "May 2025",
+    avatar: "AV",
+  },
+];
+
+const products = [
+  [
+    "Rolling Shutters",
+    "Shutters",
+    "Galvanised iron shutters for shops, warehouses and commercial entrances.",
+    "Manual or motorised operation",
+    "Custom sizes",
+    "Weather-resistant finish",
+  ],
+  [
+    "Iron Gates",
+    "Gates",
+    "Entrance gates for homes and commercial properties.",
+    "Single or double leaf",
+    "Decorative ironwork",
+    "Anti-corrosion coating",
+  ],
+  [
+    "Railings",
+    "More ironwork",
+    "Balcony and staircase railings for indoor and outdoor spaces.",
+    "Modern or traditional designs",
+    "Powder-coated finish",
+  ],
+  [
+    "Design Shutters",
+    "Shutters",
+    "Decorative metal shutters for boutiques and restaurants.",
+    "Laser-cut patterns",
+    "Choice of finishes",
+  ],
+  [
+    "Kanchi Gates",
+    "Gates",
+    "Traditional iron gates with spear-tip detailing.",
+    "Heavy-gauge iron",
+    "Custom dimensions",
+  ],
+  [
+    "Water Tank Stands",
+    "More ironwork",
+    "Raised tank supports built to suit your tank and site.",
+    "Galvanised coating",
+    "Various capacities",
+  ],
+  [
+    "Angles & Sections",
+    "More ironwork",
+    "Iron sections for building and fabrication.",
+    "Angles, channels and flat bars",
+    "Standard or custom lengths",
+  ],
+  [
+    "Custom Ironwork",
+    "More ironwork",
+    "Bring your sketch or idea to our Jahu workshop.",
+    "Made to measure",
+    "Custom patterns and finishes",
+  ],
+];
+const $ = (selector) => document.querySelector(selector);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const header = $("header");
+function toggleMenu(open) {
+  header.classList.toggle("open", open);
+  $("#menu").setAttribute("aria-expanded", String(open));
+  $("#menu").textContent = open ? "×" : "☰";
+}
+$("#menu").onclick = () => toggleMenu(!header.classList.contains("open"));
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#menu")) toggleMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && header.classList.contains("open")) {
+    toggleMenu(false);
+    $("#menu").focus();
+  }
+});
+const sections = all("main section");
+function updateHeader() {
+  header.classList.toggle("solid", scrollY > 32);
+  const current = sections
+    .filter((section) => section.getBoundingClientRect().top <= 115)
+    .pop();
+  all("nav a").forEach((link) =>
+    link.classList.toggle("active", link.hash === "#" + current?.id),
+  );
+}
+window.addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();
+
+all("dialog").forEach((dialog) => {
+  dialog.querySelector(".close").onclick = () => dialog.close();
+  dialog.onclick = (event) => {
+    if (event.target === dialog && !dialog.matches(":hover")) dialog.close();
+  };
+});
+function showProduct(index) {
+  const [name, , description, ...features] = products[index];
+  $("#title").textContent = name;
+  $("#photo").src = "item" + index + ".webp";
+  $("#photo").alt = name;
+  $("#description").textContent = description;
+  $("#features").replaceChildren(
+    ...features.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }),
+  );
+  $("#enquire").onclick = () => {
+    $("#service").value = name;
+    $("#product").close();
+  };
+  $("#product").showModal();
+  $("#product").scrollTop = 0;
+}
+products.forEach(([name, group], index) => {
+  all("select").forEach((select) => select.add(new Option(name, name)));
+  const card = document.createElement("button");
+  card.className = "card";
+  card.dataset.group = group;
+  card.innerHTML =
+    '<div><img loading="lazy" alt="" src="item' +
+    index +
+    '.webp"></div><span aria-hidden="true">↗</span>';
+  card.append(name);
+  card.onclick = () => showProduct(index);
+  $("#gallery").append(card);
+});
+all("#filters button").forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.textContent === "All"));
+  button.onclick = () => {
+    all("#filters button").forEach((item) =>
+      item.setAttribute("aria-pressed", String(item === button)),
+    );
+    all(".card").forEach((card) => {
+      card.hidden =
+        button.textContent !== "All" &&
+        card.dataset.group !== button.textContent;
+    });
+  };
+});
+
+let first = 0;
+function renderReviews(step) {
+  first = (first + step + testimonials.length) % testimonials.length;
+  $("#quotes").replaceChildren();
+  for (let i = 0; i < 3; i++) {
+    const review = testimonials[(first + i) % testimonials.length];
+    const card = document.createElement("blockquote");
+    card.innerHTML = "<strong>★★★★★</strong><p></p><b></b><small></small>";
+    card.querySelector("p").textContent = "“" + review.text + "”";
+    card.querySelector("b").textContent = review.name;
+    card.querySelector("small").textContent =
+      review.location + " · " + review.product;
+    $("#quotes").append(card);
+  }
+}
+all(".controls button").forEach(
+  (button, i) => (button.onclick = () => renderReviews(i ? 1 : -1)),
+);
+renderReviews(0);
+$("#write").onclick = () => $("#feedback").showModal();
+for (let i = 1; i <= 5; i++) {
+  const label = document.createElement("label");
+  label.innerHTML =
+    '<input type="radio" name="rating" required aria-label="' +
+    i +
+    ' stars" value="' +
+    i +
+    '">★';
+  $("fieldset").append(label);
+}
+$("#feedback textarea").oninput = (event) => {
+  $("output").textContent = event.target.value.length + " / 300";
+  event.target.setCustomValidity(
+    event.target.value.trim() ? "" : "Please enter your review.",
+  );
+};
+const mobile = $("input[type=tel]");
+mobile.oninput = () => {
+  const valid = /^(?:[+]?91|0)?[6-9][0-9]{9}$/.test(
+    mobile.value.replace(/[\s()-]/g, ""),
+  );
+  mobile.setCustomValidity(
+    valid ? "" : "Enter a 10-digit Indian mobile number, optionally with +91.",
+  );
+};
+// Customers send the final message in their chosen app.
+function destination(form, channel) {
+  const data = Object.fromEntries(new FormData(form));
+  const quote = form.id === "quote";
+  const subject = (quote ? "Quote request for " : "Review for ") + data.product;
+  const details = quote
+    ? data.mobile
+    : [data.town, data.rating + "/5 stars"].filter(Boolean).join(" · ");
+  const body = [
+    "Hello Rana Shutters,",
+    subject,
+    data.customer.trim(),
+    details,
+    data.message.trim(),
+  ].join("\n");
+  return channel === "wa"
+    ? "https://wa.me/919418081944?text=" + encodeURIComponent(body)
+    : "mailto:dcrana.jahu@gmail.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+}
+all("form").forEach(
+  (form) =>
+    (form.onsubmit = (event) => {
+      event.preventDefault();
+      const channel = event.submitter?.value || "mail";
+      const url = destination(form, channel);
+      if (channel === "wa") window.open(url, "_blank", "noopener,noreferrer");
+      else location.href = url;
+    }),
+);
+function hours() {
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date());
+  $("#status").textContent =
+    time >= "08:30" && time < "19:00" ? "Open now" : "Closed now";
+}
+hours();
+setInterval(hours, 30000);
+$("#year").textContent = new Date().getFullYear();
+
+</script></body>
 </html>
