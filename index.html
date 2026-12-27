@@ -1,952 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rana Shutters — 65 years of trusted iron manufacturing in Jahu, Himachal Pradesh. Rolling shutters, wrought iron gates, railings, kenchi gates & custom ironwork. Lifetime warranty. 5-star rated.">
-  <meta name="keywords" content="Rana Shutters, rolling shutters, iron gates, railings, kenchi gate, water tank stand, Jahu, Himachal Pradesh, iron manufacturing">
-  <meta property="og:title"       content="Rana Shutters | 65 Years of Trusted Iron Manufacturing">
-  <meta property="og:description" content="Premium iron manufacturing. Rolling shutters, gates, railings & custom ironwork. Lifetime warranty. Jahu, HP.">
-  <meta property="og:type"        content="website">
-  <title>Rana Shutters | 65 Years of Trusted Iron Manufacturing | Jahu, HP</title>
-
-  <!-- Preconnect fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<!-- ================================================================
-     NAVBAR
-================================================================ -->
-<nav id="navbar" aria-label="Main Navigation">
-  <div class="container nav-inner">
-
-    <!-- Logo -->
-    <a href="#hero" class="nav-logo" aria-label="Rana Shutters — Home">
-      <div class="nav-logo-badge">RS</div>
-      <div class="nav-logo-text">
-        <span class="nav-logo-name">Rana Shutters</span>
-        <span class="nav-logo-sub">Since 1959 &middot; Jahu, HP</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Rana Shutters | Rolling Shutters &amp; Ironwork in Jahu, Himachal Pradesh
+    </title>
+    <meta
+      name="description"
+      content="55 years of experience making rolling shutters, iron gates, railings and custom ironwork in Jahu, Himachal Pradesh. Request a free quote."
+    />
+    <meta name="theme-color" content="#111616" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="phone" viewBox="0 0 24 24">
+          <path
+            d="M5 3h3l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"
+          />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="#home"
+          ><svg viewBox="0 0 48 44" fill="currentColor">
+            <path
+              d="M1 42V11L24 1l23 10v31h-5V15L24 7 6 15v27zM10 17h28v5H10zm0 8h28v5H10zm0 8h28v5H10z"
+            /></svg
+          ><span>RANA<small>SHUTTERS</small></span></a
+        >
+        <nav id="links">
+          <a href="#home" class="active">Home</a><a href="#products">Products</a
+          ><a href="#why-us">Why Us</a><a href="#reviews">Reviews</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <a class="btn call" href="tel:+919418081944"
+          ><svg><use href="#phone" /></svg>Call Now</a
+        >
+        <button
+          id="menu"
+          aria-controls="links"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
       </div>
-    </a>
-
-    <!-- Desktop links -->
-    <ul class="nav-links" role="list">
-      <li><a href="#hero"     id="nl-home">Home</a></li>
-      <li><a href="#products" id="nl-prod">Products</a></li>
-      <li><a href="#why-us"   id="nl-why">Why Us</a></li>
-      <li><a href="#reviews"  id="nl-rev">Reviews</a></li>
-      <li><a href="#contact"  id="nl-con">Contact</a></li>
-      <li>
-        <a href="tel:+919418081944" class="btn btn-gold nav-cta" id="nav-call-cta">
-          <i class="fas fa-phone" aria-hidden="true"></i> Call Now
-        </a>
-      </li>
-    </ul>
-
-    <!-- Hamburger -->
-    <button class="hamburger" id="ham-btn" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- Mobile drawer -->
-<div class="mobile-drawer" id="mob-drawer" role="dialog" aria-label="Mobile navigation" aria-modal="true">
-  <a href="#hero"     onclick="closeDrawer()">Home</a>
-  <a href="#products" onclick="closeDrawer()">Products</a>
-  <a href="#why-us"   onclick="closeDrawer()">Why Us</a>
-  <a href="#reviews"  onclick="closeDrawer()">Reviews</a>
-  <a href="#contact"  onclick="closeDrawer()">Contact</a>
-  <a href="tel:+919418081944" class="btn btn-gold" onclick="closeDrawer()">
-    <i class="fas fa-phone" aria-hidden="true"></i> Call: 94180 81944
-  </a>
-</div>
-
-
-<!-- ================================================================
-     HERO
-================================================================ -->
-<section id="hero" aria-label="Hero — Rana Shutters">
-  <!-- Background -->
-  <div class="hero-bg" role="img" aria-label="Industrial iron manufacturing background"></div>
-  <div class="hero-overlay" aria-hidden="true"></div>
-
-  <!-- Floating particles -->
-  <div class="hero-particles" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
-  </div>
-
-  <div class="container">
-    <div class="hero-content">
-
-      <!-- Glowing stars badge -->
-      <div class="hero-star-badge" aria-label="5-star customer rating">
-        <div class="stars" aria-hidden="true">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i>
-          <i class="fas fa-star"></i><i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
+    </header>
+    <main>
+      <section id="home">
+        <img
+          class="hero"
+          src="assets/hero.webp"
+          alt="Illustration of a charcoal rolling shutter at a hillside home"
+          fetchpriority="high"
+        />
+        <div class="wrap intro">
+          <div class="label">Jahu, Himachal Pradesh</div>
+          <h1>Rana <em>Shutters</em></h1>
+          <h2>55 years of experience in ironwork</h2>
+          <p>
+            Custom rolling shutters, gates and railings for homes and businesses
+            across Himachal Pradesh.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#contact"
+              >Get a Free Quote <svg><use href="#arrow" /></svg></a
+            ><a class="btn outline" href="#products">Explore Products</a>
+          </div>
         </div>
-        <span>5-Star Rated &bull; Trusted Since 1959</span>
-      </div>
-
-      <!-- Main headline -->
-      <h1 class="hero-title">
-        <span class="gold-text">Rana Shutters</span><br>
-        65 Years of Trusted<br>Iron Manufacturing
-      </h1>
-
-      <!-- Tagline -->
-      <p class="hero-tagline">
-        Unmatched Quality
-        <span class="sep">&bull;</span>
-        Absolute Security
-        <span class="sep">&bull;</span>
-        Zero Tension
-      </p>
-
-      <p class="hero-desc">
-        From heavy-duty rolling shutters to ornate wrought iron gates — every piece
-        we craft carries six decades of mastery and an <strong>unconditional lifetime warranty</strong>.
-        Built in the mountains of Himachal Pradesh. Built to last forever.
-      </p>
-
-      <!-- CTA buttons -->
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-gold btn-pulse" id="hero-quote-btn">
-          <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
-          Get a Free Quote
-        </a>
-        <a href="tel:+919418081944" class="btn btn-outline" id="hero-call-btn">
-          <i class="fas fa-phone" aria-hidden="true"></i>
-          Call: 94180 81944
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Stats bar -->
-  <div class="hero-stats" aria-label="Key statistics">
-    <div class="container">
-      <div class="hero-stats-bar">
-        <div class="hero-stat">
-          <div class="hero-stat-num" data-count="65">0+</div>
-          <div class="hero-stat-lbl">Years Experience</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">5 ★</div>
-          <div class="hero-stat-lbl">Customer Rating</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">∞</div>
-          <div class="hero-stat-lbl">Lifetime Warranty</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num" data-count="500">0+</div>
-          <div class="hero-stat-lbl">Happy Customers</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Scroll cue -->
-  <div class="scroll-cue" aria-hidden="true">
-    <span>Scroll</span>
-    <div class="scroll-cue-line"></div>
-  </div>
-</section>
-
-
-<!-- ================================================================
-     PRODUCTS & SERVICES
-================================================================ -->
-<section id="products" class="section-py" aria-label="Products and Services">
-  <div class="container">
-
-    <div class="sh reveal">
-      <span class="sh__tag"><i class="fas fa-hammer" aria-hidden="true"></i> Our Products</span>
-      <h2 class="sh__title">Premium Iron <em>Craftsmanship</em></h2>
-      <p class="sh__sub">
-        Every product precision-crafted with high-grade iron, engineered for durability,
-        and finished to last generations — backed by our lifetime guarantee.
-      </p>
-    </div>
-
-    <!-- Product cards grid (becomes swipe carousel on mobile) -->
-    <div class="product-carousel-wrap">
-      <div class="products-grid" id="prod-grid">
-
-        <!-- 1. Wrought Iron Gates -->
-        <article class="prod-card reveal d1">
-          <div class="prod-card__img">
-            <img
-              src="Wrought-Iron-Gate-Easily-Assembled-Driveway-Wrought-Iron-Gate-and-Fencing-Design.avif"
-              alt="Wrought Iron Gate — ornate driveway gate by Rana Shutters"
-              loading="lazy"
-              onerror="this.parentNode.innerHTML=fallbackImg('fa-door-open','Wrought Iron Gate')"
-            >
-            <div class="prod-card__overlay">
-              <span class="prod-card__overlay-cta"><i class="fas fa-arrow-right"></i> View Details</span>
-            </div>
-            <span class="prod-card__badge">Bestseller</span>
+        <div class="wrap trust">
+          <div>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="9" r="7" />
+              <path d="M7 14 5 22l7-3 7 3-2-8M9 9l2 2 4-4" /></svg
+            ><span>55 Years<small>of experience</small></span>
           </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Wrought Iron Gates</h3>
-            <p class="prod-card__desc">
-              Commanding entrance and driveway gates with ornate scrollwork and geometric patterns.
-              Powder-coated finish. Available in custom sizes for homes, farms, and commercial properties.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-shield-halved"></i> Heavy-Duty Security</span>
-          </div>
-        </article>
-
-        <!-- 2. Rolling Shutters -->
-        <article class="prod-card reveal d2">
-          <div class="prod-card__img">
-            <img
-              src="stainless-steel-automatic-rolling-shutter-1743396875-7835851.webp"
-              alt="Stainless Steel Automatic Rolling Shutter"
-              loading="lazy"
-              onerror="this.parentNode.innerHTML=fallbackImg('fa-store','Rolling Shutters')"
-            >
-            <div class="prod-card__overlay">
-              <span class="prod-card__overlay-cta"><i class="fas fa-arrow-right"></i> View Details</span>
-            </div>
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Rolling Shutters</h3>
-            <p class="prod-card__desc">
-              Heavy-duty galvanized & stainless steel rolling shutters for shops, warehouses, and garages.
-              Smooth silent operation with high-security locking mechanisms.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-bolt"></i> Smooth Operation</span>
-          </div>
-        </article>
-
-        <!-- 3. Water Tank Stands -->
-        <article class="prod-card reveal d3">
-          <div class="prod-card__img">
-            <img
-              src="images (1).jpg"
-              alt="Iron Water Tank Stand — custom fabricated"
-              loading="lazy"
-              onerror="this.parentNode.innerHTML=fallbackImg('fa-oil-can','Water Tank Stands')"
-            >
-            <div class="prod-card__overlay">
-              <span class="prod-card__overlay-cta"><i class="fas fa-arrow-right"></i> View Details</span>
-            </div>
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Water Tank Stands</h3>
-            <p class="prod-card__desc">
-              Structurally engineered heavy-duty iron stands for overhead water tanks.
-              Rust-treated surface coating. Multiple heights and weight capacities available.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-ruler"></i> Custom Sizes</span>
-          </div>
-        </article>
-
-        <!-- 4. Designer Shutters -->
-        <article class="prod-card reveal d1">
-          <div class="prod-card__img">
-            <img
-              src="images.jpg"
-              alt="Designer Rolling Shutters with ornate patterns"
-              loading="lazy"
-              onerror="this.parentNode.innerHTML=fallbackImg('fa-palette','Designer Shutters')"
-            >
-            <div class="prod-card__overlay">
-              <span class="prod-card__overlay-cta"><i class="fas fa-arrow-right"></i> View Details</span>
-            </div>
-            <span class="prod-card__badge">Premium</span>
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Designer Shutters</h3>
-            <p class="prod-card__desc">
-              Decorative shutters combining security with stunning aesthetics.
-              Custom embossed and engraved patterns — ideal for boutiques, showrooms, and upscale shops.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-star"></i> Custom Designs</span>
-          </div>
-        </article>
-
-        <!-- 5. Kenchi Gates -->
-        <article class="prod-card reveal d2">
-          <div class="prod-card__img">
-            <img
-              src="loha-kanchi-gate-500x500.webp"
-              alt="Loha Kenchi Gate — collapsible iron security gate"
-              loading="lazy"
-              onerror="this.parentNode.innerHTML=fallbackImg('fa-archway','Kenchi Gates')"
-            >
-            <div class="prod-card__overlay">
-              <span class="prod-card__overlay-cta"><i class="fas fa-arrow-right"></i> View Details</span>
-            </div>
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Kenchi Gates</h3>
-            <p class="prod-card__desc">
-              Traditional collapsible scissor-style iron security gates.
-              Perfect for shops, banks, and residential doors. Folds compactly when open.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-gem"></i> Heritage Craft</span>
-          </div>
-        </article>
-
-        <!-- 6. Railings (text-only card) -->
-        <article class="prod-card reveal d3">
-          <div class="prod-card__img prod-card__img-placeholder">
-            <i class="fas fa-grip-lines-vertical"></i>
-            <span>Iron Railings</span>
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Iron Railings</h3>
-            <p class="prod-card__desc">
-              Elegant staircase, balcony, and boundary railings crafted with precision.
-              Available in classic balusters or modern flat-bar styles for any architectural aesthetic.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-check-circle"></i> Safety First</span>
-          </div>
-        </article>
-
-        <!-- 7. Angles & Sections -->
-        <article class="prod-card reveal d1">
-          <div class="prod-card__img prod-card__img-placeholder">
-            <i class="fas fa-ruler-combined"></i>
-            <span>Iron Angles</span>
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Angles &amp; Sections</h3>
-            <p class="prod-card__desc">
-              High-quality iron angles, channels, flat bars, and structural sections.
-              For construction frameworks, shed roofing, and general fabrication projects.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-industry"></i> Industrial Grade</span>
-          </div>
-        </article>
-
-        <!-- 8. Custom Ironwork -->
-        <article class="prod-card reveal d2">
-          <div class="prod-card__img prod-card__img-placeholder">
-            <i class="fas fa-hammer"></i>
-            <span>Custom Ironwork</span>
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">Custom Ironwork</h3>
-            <p class="prod-card__desc">
-              Have a unique idea? We bring it to life. From decorative iron art to bespoke structural
-              solutions — send us your design and we'll craft it with precision.
-            </p>
-            <span class="prod-card__tag"><i class="fas fa-pencil-ruler"></i> Made to Order</span>
-          </div>
-        </article>
-
-      </div><!-- /products-grid -->
-
-      <!-- Mobile carousel dots -->
-      <div class="carousel-dots" id="prod-dots" role="tablist" aria-label="Product carousel navigation"></div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ================================================================
-     WHY CHOOSE US
-================================================================ -->
-<section id="why-us" class="section-py" aria-label="Why Choose Rana Shutters">
-  <div class="container">
-
-    <div class="sh reveal">
-      <span class="sh__tag"><i class="fas fa-award" aria-hidden="true"></i> Why Choose Us</span>
-      <h2 class="sh__title">Built on <em>Trust</em> &amp; Legacy</h2>
-      <p class="sh__sub">
-        Six decades of uncompromising quality, honest craftsmanship, and a commitment to
-        customer satisfaction that no competitor in Himachal Pradesh can match.
-      </p>
-    </div>
-
-    <div class="usp-grid">
-
-      <div class="usp-card reveal d1">
-        <div class="usp-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
-        <h3 class="usp-title">Lifetime Warranty</h3>
-        <p class="usp-desc">
-          We stand by every product. Our unconditional lifetime warranty covers manufacturing defects
-          for as long as the product stands — valid until physical damage. Truly <em>zero tension</em>.
-        </p>
-      </div>
-
-      <div class="usp-card reveal d2">
-        <div class="usp-icon"><i class="fas fa-calendar-days" aria-hidden="true"></i></div>
-        <h3 class="usp-title">65 Years of Mastery</h3>
-        <p class="usp-desc">
-          Since 1959, three generations of master craftsmen have honed their skills at our workshop
-          in Jahu. Unparalleled experience you simply cannot find anywhere else in the region.
-        </p>
-      </div>
-
-      <div class="usp-card reveal d3">
-        <div class="usp-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
-        <h3 class="usp-title">5-Star Reputation</h3>
-        <p class="usp-desc">
-          Hundreds of satisfied customers across Jahu, Mandi, Bilaspur, and beyond have awarded us
-          a perfect 5-star rating. Our reputation is built on word of mouth — the most honest review.
-        </p>
-      </div>
-
-      <div class="usp-card reveal d1">
-        <div class="usp-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
-        <h3 class="usp-title">Premium Materials Only</h3>
-        <p class="usp-desc">
-          We source only the finest grade iron and steel. Every raw material is inspected before
-          fabrication to ensure your finished product meets the highest durability standards.
-        </p>
-      </div>
-
-      <div class="usp-card reveal d2">
-        <div class="usp-icon"><i class="fas fa-pencil-ruler" aria-hidden="true"></i></div>
-        <h3 class="usp-title">Fully Custom Solutions</h3>
-        <p class="usp-desc">
-          No two requirements are identical. We offer completely customised ironwork — precise to your
-          dimensions, design preference, and budget. Bring your blueprint or your dream; we'll deliver.
-        </p>
-      </div>
-
-      <div class="usp-card reveal d3">
-        <div class="usp-icon"><i class="fas fa-handshake" aria-hidden="true"></i></div>
-        <h3 class="usp-title">Transparent Pricing</h3>
-        <p class="usp-desc">
-          Honest quotes, zero hidden costs. We believe fair pricing is part of good craftsmanship.
-          Get a detailed estimate before any work begins — no surprises, no pressure.
-        </p>
-      </div>
-
-    </div>
-
-    <!-- Warranty banner -->
-    <div class="warranty-banner reveal">
-      <div class="warranty-icon-wrap" aria-hidden="true">
-        <i class="fas fa-trophy"></i>
-      </div>
-      <div class="warranty-text">
-        <h3>Lifetime Warranty — Our Promise to You</h3>
-        <p>
-          Every product manufactured at Rana Shutters carries an unconditional lifetime warranty against
-          manufacturing defects. <strong style="color:var(--gold-light)">Valid until physical damage.</strong>
-          Because we build things that last a lifetime — and we stand behind every weld, every joint,
-          every shutter, every gate we ever made.
-        </p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ================================================================
-     CUSTOMER REVIEWS + FEEDBACK FORM
-================================================================ -->
-<section id="reviews" class="section-py" aria-label="Customer Reviews and Feedback">
-  <div class="container">
-
-    <div class="sh reveal">
-      <span class="sh__tag"><i class="fas fa-comment-dots" aria-hidden="true"></i> Reviews &amp; Feedback</span>
-      <h2 class="sh__title">What Our <em>Customers</em> Say</h2>
-      <p class="sh__sub">
-        Real experiences from real customers. Read their stories — and share yours.
-      </p>
-    </div>
-
-    <div class="reviews-layout">
-
-      <!-- ── Testimonial Slider ── -->
-      <div class="reveal reveal-left">
-        <h3 style="font-family:var(--font-heading);font-size:1.1rem;color:var(--navy);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">
-          Customer Testimonials
-        </h3>
-        <p style="font-size:.88rem;color:#8a9aac;margin-bottom:28px;">
-          Verified reviews from across Himachal Pradesh
-        </p>
-
-        <div class="testi-slider" aria-live="polite">
-          <div class="testi-track" id="testi-track">
-
-            <!-- Slide 1 -->
-            <div class="testi-slide" role="group" aria-label="Review 1 of 5">
-              <div class="testi-card">
-                <span class="testi-card__quote" aria-hidden="true">"</span>
-                <div class="testi-stars" aria-label="5 out of 5 stars">
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i>
-                </div>
-                <p class="testi-text">
-                  "We got our shop's rolling shutter installed by Rana Shutters and the quality is outstanding.
-                  It has been working flawlessly for over 8 years without a single issue. Highly recommend
-                  to everyone in the area. Unmatched quality in all of Himachal!"
-                </p>
-                <div class="testi-author">
-                  <div class="testi-avatar av1" aria-hidden="true">RS</div>
-                  <div>
-                    <p class="testi-name">Rajesh Sharma</p>
-                    <p class="testi-loc">Shop Owner, Jahu</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 2 -->
-            <div class="testi-slide" role="group" aria-label="Review 2 of 5">
-              <div class="testi-card">
-                <span class="testi-card__quote" aria-hidden="true">"</span>
-                <div class="testi-stars" aria-label="5 out of 5 stars">
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i>
-                </div>
-                <p class="testi-text">
-                  "The wrought iron gate they made for our home entrance is absolutely stunning. The craftsmanship
-                  is intricate and the finish is perfect. The family at Rana Shutters treated us with such warmth.
-                  Best iron work I've seen in all of Himachal Pradesh!"
-                </p>
-                <div class="testi-author">
-                  <div class="testi-avatar av2" aria-hidden="true">PD</div>
-                  <div>
-                    <p class="testi-name">Priya Devi</p>
-                    <p class="testi-loc">Homeowner, Sundernagar</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 3 -->
-            <div class="testi-slide" role="group" aria-label="Review 3 of 5">
-              <div class="testi-card">
-                <span class="testi-card__quote" aria-hidden="true">"</span>
-                <div class="testi-stars" aria-label="5 out of 5 stars">
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i>
-                </div>
-                <p class="testi-text">
-                  "Ordered a custom water tank stand for a 1000-litre overhead tank and a full set of
-                  staircase railings. Delivered on time, excellent finish, very competitive pricing.
-                  The lifetime warranty gives complete peace of mind. Will order again!"
-                </p>
-                <div class="testi-author">
-                  <div class="testi-avatar av3" aria-hidden="true">AK</div>
-                  <div>
-                    <p class="testi-name">Amrit Kumar</p>
-                    <p class="testi-loc">Contractor, Mandi</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 4 -->
-            <div class="testi-slide" role="group" aria-label="Review 4 of 5">
-              <div class="testi-card">
-                <span class="testi-card__quote" aria-hidden="true">"</span>
-                <div class="testi-stars" aria-label="5 out of 5 stars">
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i>
-                </div>
-                <p class="testi-text">
-                  "My grandfather used to buy from Rana Shutters. Now I do. Three generations of my
-                  family trust this business completely. That legacy says everything about their quality
-                  and honesty. A truly iconic business in Jahu that I hope continues for another 65 years."
-                </p>
-                <div class="testi-author">
-                  <div class="testi-avatar av4" aria-hidden="true">VT</div>
-                  <div>
-                    <p class="testi-name">Vikram Thakur</p>
-                    <p class="testi-loc">Business Owner, Bilaspur</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 5 -->
-            <div class="testi-slide" role="group" aria-label="Review 5 of 5">
-              <div class="testi-card">
-                <span class="testi-card__quote" aria-hidden="true">"</span>
-                <div class="testi-stars" aria-label="5 out of 5 stars">
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                  <i class="fas fa-star" aria-hidden="true"></i>
-                </div>
-                <p class="testi-text">
-                  "Got a kenchi gate and designer shutters for my medical store. The designer shutters
-                  look absolutely premium — customers always compliment them. Rana Shutters turned
-                  my shop front into a showpiece. Exceptional quality and on-time delivery!"
-                </p>
-                <div class="testi-author">
-                  <div class="testi-avatar av5" aria-hidden="true">SK</div>
-                  <div>
-                    <p class="testi-name">Sunita Kumari</p>
-                    <p class="testi-loc">Pharmacist, Jogindernagar</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div><!-- /testi-track -->
-        </div><!-- /testi-slider -->
-
-        <div class="testi-controls">
-          <button class="testi-btn" id="testi-prev" aria-label="Previous review">
-            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-          </button>
-          <div class="testi-dots" id="testi-dots" role="tablist" aria-label="Review navigation"></div>
-          <button class="testi-btn" id="testi-next" aria-label="Next review">
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- ── Feedback Form ── -->
-      <div class="reveal reveal-right">
-        <div class="feedback-box">
-          <h3>Share Your Experience</h3>
-          <p class="sub">Your feedback helps us serve you and our community better.</p>
-
-          <!-- Netlify Form — data-netlify="true" is REQUIRED for Netlify to capture submissions -->
-          <form
-            id="feedback-form"
-            name="feedback"
-            method="POST"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
-            novalidate
-            aria-label="Customer Feedback Form"
+          <a href="#why-us"
+            ><svg viewBox="0 0 24 24">
+              <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6" /></svg
+            ><span
+              >Lifetime Warranty<small>Until physical damage</small></span
+            ></a
           >
-            <!-- Required hidden fields for Netlify -->
-            <input type="hidden" name="form-name" value="feedback">
-            <!-- Honeypot spam trap -->
-            <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
-
-            <!-- ⭐ Star Rating -->
-            <span class="star-pick-label" id="rating-lbl">Your Rating *</span>
-            <div class="star-pick" role="group" aria-labelledby="rating-lbl" id="star-group">
-              <input type="radio" id="s5" name="rating" value="5" required>
-              <label for="s5" aria-label="5 stars" tabindex="0"><i class="fas fa-star" aria-hidden="true"></i></label>
-              <input type="radio" id="s4" name="rating" value="4">
-              <label for="s4" aria-label="4 stars" tabindex="0"><i class="fas fa-star" aria-hidden="true"></i></label>
-              <input type="radio" id="s3" name="rating" value="3">
-              <label for="s3" aria-label="3 stars" tabindex="0"><i class="fas fa-star" aria-hidden="true"></i></label>
-              <input type="radio" id="s2" name="rating" value="2">
-              <label for="s2" aria-label="2 stars" tabindex="0"><i class="fas fa-star" aria-hidden="true"></i></label>
-              <input type="radio" id="s1" name="rating" value="1">
-              <label for="s1" aria-label="1 star"  tabindex="0"><i class="fas fa-star" aria-hidden="true"></i></label>
+          <a href="#reviews"
+            ><svg viewBox="0 0 24 24">
+              <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" /></svg
+            ><span>5.0 Rating<small>Featured reviews</small></span></a
+          >
+          <a class="round" href="#products" aria-label="Scroll to products"
+            >↓</a
+          >
+        </div>
+      </section>
+      <section id="products" class="wrap block">
+        <div class="label">Our collection</div>
+        <div class="row heading">
+          <h2>Products &amp; Services</h2>
+          <div id="filters">
+            <button aria-pressed="true">All</button><button>Shutters</button
+            ><button>Gates</button><button>More ironwork</button>
+          </div>
+        </div>
+        <div id="gallery"></div>
+        <p class="note">
+          Images illustrate design options. Ask us about finishes and sizes for
+          your space.
+        </p>
+      </section>
+      <section id="why-us">
+        <div class="wrap block split">
+          <img
+            src="assets/item7.webp"
+            loading="lazy"
+            alt="Illustration of a welder at work"
+          />
+          <div>
+            <div class="label">Why Rana Shutters</div>
+            <h2>Made to fit.<br /><em>Built to last.</em></h2>
+            <p>
+              Our Jahu workshop brings 55 years of experience to every job, from
+              a balcony railing to a warehouse shutter.
+            </p>
+            <details open>
+              <summary>Lifetime warranty</summary>
+              Every product we manufacture carries a lifetime warranty until
+              physical damage occurs. Call us to check coverage for your order.
+            </details>
+            <details>
+              <summary>Materials and finishes</summary>
+              We use iron and steel with finishes suited to each project,
+              including galvanising and powder coating.
+            </details>
+            <details>
+              <summary>Custom fabrication</summary>
+              Share your measurements or a sketch. We’ll discuss the pattern,
+              finish and fit before fabrication.
+            </details>
+            <details>
+              <summary>Clear pricing</summary>
+              Request a free quote for your chosen design and dimensions before
+              placing an order.
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="reviews" class="wrap block">
+        <div class="label">Customer reviews</div>
+        <div class="row heading">
+          <h2>What customers say</h2>
+          <div class="controls">
+            <button class="round" aria-label="Previous review">←</button
+            ><button class="round" aria-label="Next review">→</button>
+          </div>
+        </div>
+        <div id="quotes" aria-live="polite"></div>
+        <button class="btn" id="write">Write a Review</button>
+      </section>
+      <section id="contact">
+        <div class="wrap block split">
+          <div>
+            <div class="label">Contact us</div>
+            <h2>Let’s talk about<br /><em>your project.</em></h2>
+            <p>
+              Jahu, Himachal Pradesh, India<br />Daily from 8:30 am to 7:00 pm
+              IST · <b id="status"></b>
+            </p>
+            <address>
+              <a href="tel:+919418081944">+91 94180 81944</a
+              ><a href="tel:+919418585000">+91 94185 85000</a
+              ><a href="mailto:dcrana.jahu@gmail.com">dcrana.jahu@gmail.com</a>
+            </address>
+            <a
+              class="map"
+              href="https://maps.app.goo.gl/oeRu4d5YtNYKLgEQA"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Get directions on Google Maps ↗</a
+            >
+          </div>
+          <form id="quote">
+            <h3>Request a free quote</h3>
+            <label
+              >Name<input
+                name="customer"
+                autocomplete="name"
+                required
+                maxlength="70"
+                pattern=".*\S.*"
+                placeholder="Your full name"
+            /></label>
+            <label
+              >Mobile number<input
+                type="tel"
+                name="mobile"
+                autocomplete="tel"
+                required
+                placeholder="+91"
+                maxlength="18"
+            /></label>
+            <label
+              >Product<select name="product" id="service">
+                <option>Help me choose</option>
+              </select></label
+            >
+            <label
+              >Project details<textarea
+                name="message"
+                maxlength="600"
+                rows="3"
+                placeholder="Dimensions, location or a design you like"
+              ></textarea>
+            </label>
+            <div class="actions">
+              <button class="btn" value="wa">WhatsApp ↗</button
+              ><button class="btn outline" value="mail">Email ↗</button>
             </div>
-            <span class="field-err" id="err-rating">Please select a star rating.</span>
-
-            <!-- Name -->
-            <div class="fg">
-              <label for="f-name">Your Name *</label>
-              <input type="text" id="f-name" name="name" class="fc" placeholder="e.g. Rajesh Sharma" autocomplete="name" required>
-              <span class="field-err" id="err-name">Please enter your name (min 2 characters).</span>
-            </div>
-
-            <!-- Location -->
-            <div class="fg">
-              <label for="f-location">Your Location</label>
-              <input type="text" id="f-location" name="location" class="fc" placeholder="e.g. Jahu, Mandi, Shimla..." autocomplete="address-level2">
-            </div>
-
-            <!-- Product -->
-            <div class="fg">
-              <label for="f-product">Product / Service *</label>
-              <select id="f-product" name="product" class="fc" required>
-                <option value="" disabled selected>Select a product...</option>
-                <option value="Rolling Shutters">Rolling Shutters</option>
-                <option value="Designer Shutters">Designer Shutters</option>
-                <option value="Wrought Iron Gates">Wrought Iron Gates</option>
-                <option value="Kenchi Gates">Kenchi Gates</option>
-                <option value="Iron Railings">Iron Railings</option>
-                <option value="Water Tank Stands">Water Tank Stands</option>
-                <option value="Iron Angles">Iron Angles &amp; Sections</option>
-                <option value="Custom Ironwork">Custom Ironwork</option>
-                <option value="General">General Feedback</option>
-              </select>
-              <span class="field-err" id="err-product">Please select a product or service.</span>
-            </div>
-
-            <!-- Message -->
-            <div class="fg">
-              <label for="f-msg">Your Review / Feedback *</label>
-              <textarea id="f-msg" name="message" class="fc" rows="5"
-                placeholder="Tell us about your experience, suggestions, or how we can improve..."
-                required></textarea>
-              <span class="field-err" id="err-msg">Please write at least 20 characters.</span>
-            </div>
-
-            <button type="submit" class="btn btn-gold" id="form-submit-btn" style="width:100%;justify-content:center;">
-              <i class="fas fa-paper-plane" aria-hidden="true"></i>
-              Submit Feedback
-            </button>
-
-            <div class="form-ok" id="form-ok" role="alert">
-              <i class="fas fa-check-circle" style="font-size:1.4rem;margin-bottom:6px;"></i><br>
-              <strong>Thank you for your feedback!</strong><br>
-              We truly appreciate your review.
-            </div>
+            <small
+              >Choose an app, review your message and press Send there.</small
+            >
           </form>
         </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <span>© <span id="year"></span> Rana Shutters · Jahu, HP</span
+        ><a href="#home">Back to top ↑</a>
       </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ================================================================
-     CONTACT & LOCATION
-================================================================ -->
-<section id="contact" class="section-py" aria-label="Contact and Location">
-  <div class="container">
-
-    <div class="sh reveal">
-      <span class="sh__tag"><i class="fas fa-location-dot" aria-hidden="true"></i> Contact Us</span>
-      <h2 class="sh__title">Find Us in <em>Jahu, HP</em></h2>
-      <p class="sh__sub">Open every single day of the year. Walk in, call, or email — we are always here for you.</p>
-    </div>
-
-    <div class="contact-grid">
-
-      <!-- Contact info cards -->
-      <div class="contact-cards reveal reveal-left">
-
-        <!-- Phone -->
-        <div class="contact-card">
-          <div class="contact-card-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
-          <div>
-            <p class="cc-head">Call Us</p>
-            <div class="cc-body">
-              <div class="phone-row">
-                <i class="fas fa-mobile-screen" aria-hidden="true"></i>
-                <a href="tel:+919418081944" id="contact-tel-1" aria-label="Call 9418081944">+91 94180 81944</a>
-              </div>
-              <div class="phone-row">
-                <i class="fas fa-mobile-screen" aria-hidden="true"></i>
-                <a href="tel:+919418585000" id="contact-tel-2" aria-label="Call 9418585000">+91 94185 85000</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Email -->
-        <div class="contact-card">
-          <div class="contact-card-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
-          <div>
-            <p class="cc-head">Email Us</p>
-            <div class="cc-body">
-              <a href="mailto:dcrana.jahu@gmail.com" id="contact-email" aria-label="Email Rana Shutters">
-                dcrana.jahu@gmail.com
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hours -->
-        <div class="contact-card">
-          <div class="contact-card-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
-          <div>
-            <p class="cc-head">Business Hours</p>
-            <div class="cc-body">
-              <div class="hours-grid">
-                <span class="d">Monday – Sunday</span>
-                <span class="t">8:30 AM – 7:00 PM</span>
-                <span class="d">Public Holidays</span>
-                <span class="t">Open (Call ahead)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Address -->
-        <div class="contact-card">
-          <div class="contact-card-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
-          <div>
-            <p class="cc-head">Our Workshop</p>
-            <div class="cc-body">
-              Rana Shutters,<br>
-              Jahu, Himachal Pradesh,<br>
-              India — 175029
-            </div>
-          </div>
-        </div>
-
+    </footer>
+    <dialog id="product" aria-labelledby="title">
+      <button class="close" aria-label="Close">×</button
+      ><img id="photo" alt="" />
+      <div class="pad">
+        <h3 id="title"></h3>
+        <p id="description"></p>
+        <ul id="features"></ul>
+        <a class="btn" href="#contact" id="enquire">Get a Free Quote →</a>
       </div>
-
-      <!-- Map panel -->
-      <div class="map-panel reveal reveal-right">
-        <div class="map-visual" role="img" aria-label="Rana Shutters location in Jahu, Himachal Pradesh">
-          <div class="map-pin" aria-hidden="true"><i class="fas fa-map-pin"></i></div>
-          <h3>Rana Shutters — Jahu</h3>
-          <p>Himachal Pradesh, India</p>
-          <p style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:4px;">
-            <i class="fas fa-satellite-dish" aria-hidden="true"></i>&nbsp;
-            GPS location available on Google Maps
-          </p>
-        </div>
-
-        <!-- Directions button -->
-        <a
-          href="https://maps.app.goo.gl/oeRu4d5YtNYKLgEQA"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-gold"
-          id="map-directions-btn"
-          style="width:100%;justify-content:center;"
-          aria-label="Get directions to Rana Shutters on Google Maps"
+    </dialog>
+    <dialog id="feedback" aria-labelledby="reviewTitle">
+      <button class="close" aria-label="Close">×</button>
+      <form class="pad">
+        <h3 id="reviewTitle">Write a review</h3>
+        <label
+          >Name<input
+            name="customer"
+            required
+            maxlength="70"
+            pattern=".*\S.*"
+            autocomplete="name"
+        /></label>
+        <label>Town (optional)<input name="town" maxlength="70" /></label>
+        <label
+          >Product<select name="product">
+            <option>Other</option>
+          </select></label
         >
-          <i class="fas fa-map-location-dot" aria-hidden="true"></i>
-          Get Directions on Google Maps
-        </a>
-
-        <a
-          href="tel:+919418081944"
-          class="btn btn-outline-gold"
-          id="contact-call-main"
-          style="width:100%;justify-content:center;"
-          aria-label="Call Rana Shutters"
+        <fieldset><legend>Your rating</legend></fieldset>
+        <label
+          >Your experience<textarea
+            name="message"
+            required
+            maxlength="300"
+            rows="3"
+          ></textarea></label
+        ><output>0 / 300</output>
+        <button class="btn" value="mail">Continue to email ↗</button
+        ><small
+          >Send your review to the workshop by email. Reviews aren’t posted
+          automatically.</small
         >
-          <i class="fas fa-phone" aria-hidden="true"></i>
-          Call: +91 94180 81944
-        </a>
-
-        <a
-          href="https://wa.me/919418081944?text=Hello%2C+I+am+interested+in+your+iron+products.+Please+share+details."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-outline"
-          id="contact-wa-btn"
-          style="width:100%;justify-content:center;border-color:rgba(37,211,102,.5);color:rgba(255,255,255,.85);"
-          aria-label="Chat on WhatsApp"
-        >
-          <i class="fab fa-whatsapp" style="color:#25d366;" aria-hidden="true"></i>
-          Chat on WhatsApp
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ================================================================
-     FOOTER
-================================================================ -->
-<footer id="footer" aria-label="Site Footer">
-  <div class="container">
-    <div class="footer-grid">
-
-      <!-- Brand -->
-      <div>
-        <div class="nav-logo" style="margin-bottom:0;">
-          <div class="nav-logo-badge">RS</div>
-          <div class="nav-logo-text">
-            <span class="nav-logo-name">Rana Shutters</span>
-            <span class="nav-logo-sub">Since 1959 &middot; Jahu, HP</span>
-          </div>
-        </div>
-        <p class="footer-brand-desc">
-          Premium iron manufacturing in the heart of Himachal Pradesh for over 65 years.
-          Building trust, security, and legacy — one shutter at a time.
-        </p>
-        <div class="footer-stars" aria-label="5-star rated business">
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <span>5.0 &bull; Customer Rated</span>
-        </div>
-      </div>
-
-      <!-- Quick Links -->
-      <div>
-        <p class="footer-col-title">Quick Links</p>
-        <ul class="footer-links">
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#why-us">Why Choose Us</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- Products -->
-      <div>
-        <p class="footer-col-title">Our Products</p>
-        <ul class="footer-links">
-          <li><a href="#products">Rolling Shutters</a></li>
-          <li><a href="#products">Designer Shutters</a></li>
-          <li><a href="#products">Wrought Iron Gates</a></li>
-          <li><a href="#products">Kenchi Gates</a></li>
-          <li><a href="#products">Iron Railings</a></li>
-          <li><a href="#products">Water Tank Stands</a></li>
-          <li><a href="#products">Custom Ironwork</a></li>
-        </ul>
-      </div>
-
-    </div>
-
-    <hr class="footer-hr">
-
-    <div class="footer-bottom">
-      <p>© 2024 Rana Shutters, Jahu, Himachal Pradesh. All rights reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="mailto:dcrana.jahu@gmail.com">dcrana.jahu@gmail.com</a>
-        <a href="tel:+919418081944">+91 94180 81944</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-
-<!-- ================================================================
-     FLOATING CTA (mobile)
-================================================================ -->
-<div class="fab-group" aria-label="Quick contact buttons">
-  <a href="tel:+919418081944" class="fab fab-call" aria-label="Call Rana Shutters">
-    <i class="fas fa-phone" aria-hidden="true"></i>
-  </a>
-  <a
-    href="https://wa.me/919418081944?text=Hello%2C+I+am+interested+in+your+iron+products.+Please+share+details."
-    target="_blank" rel="noopener noreferrer"
-    class="fab fab-wa"
-    aria-label="WhatsApp Rana Shutters"
-  >
-    <i class="fab fa-whatsapp" aria-hidden="true"></i>
-  </a>
-</div>
-
-
-<!-- ================================================================
-     SCRIPTS
-================================================================ -->
-<script>
-/* ── Image fallback helper ── */
-function fallbackImg(icon, label) {
-  return `<div class="prod-card__img-placeholder">
-    <i class="fas ${icon}"></i>
-    <span>${label}</span>
-  </div>`;
-}
-</script>
-<script src="script.js"></script>
-</body>
+      </form>
+    </dialog>
+  </body>
 </html>

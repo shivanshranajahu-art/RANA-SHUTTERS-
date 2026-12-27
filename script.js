@@ -1,389 +1,290 @@
-/**
- * ================================================================
- * RANA SHUTTERS — script.js v2.0
- * Handles: navbar, mobile drawer, scroll reveal, counters,
- *          testimonial slider, product carousel dots,
- *          feedback form validation (Netlify-compatible)
- * ================================================================
- */
+const testimonials = [
+  {
+    name: "Ramesh Thakur",
+    location: "Bilaspur, HP",
+    stars: 5,
+    product: "Rolling Shutters",
+    text: "Got my shop shutters made by Rana Shutters 10 years ago. They still work like new! The quality is unmatched in the entire district. Highly recommend to everyone.",
+    date: "January 2025",
+    avatar: "RT",
+  },
+  {
+    name: "Sunita Devi",
+    location: "Jahu, HP",
+    stars: 5,
+    product: "Gates",
+    text: "Beautiful iron gate for our home entrance. The design work is extraordinary and the lifetime warranty gave us complete peace of mind. Family business you can truly trust.",
+    date: "March 2025",
+    avatar: "SD",
+  },
+  {
+    name: "Vikram Singh",
+    location: "Mandi, HP",
+    stars: 5,
+    product: "Railings",
+    text: "Ordered railings for our new house staircase. The finishing is excellent and they completed the work ahead of schedule. Fair pricing and honest dealing.",
+    date: "February 2025",
+    avatar: "VS",
+  },
+  {
+    name: "Priya Sharma",
+    location: "Hamirpur, HP",
+    stars: 5,
+    product: "Kanchi Gates",
+    text: "The Kanchi gate they built for our farmhouse looks absolutely regal. Heavy-duty construction and the craftsmanship is something you rarely see these days.",
+    date: "April 2025",
+    avatar: "PS",
+  },
+  {
+    name: "Mohan Lal",
+    location: "Una, HP",
+    stars: 5,
+    product: "Water Tank Stands",
+    text: "Very sturdy water tank stand. It has been holding our 5000L tank for 3 years without any issues. Galvanizing quality is top-notch. Will definitely order again.",
+    date: "December 2024",
+    avatar: "ML",
+  },
+  {
+    name: "Anita Verma",
+    location: "Solan, HP",
+    stars: 5,
+    product: "Design Shutters",
+    text: "The design shutter for my boutique is a showstopper! People stop and ask me where I got it made. Rana Shutters is absolutely the best in business. 10/10!",
+    date: "May 2025",
+    avatar: "AV",
+  },
+];
 
-'use strict';
-
-/* ================================================================
-   1. NAVBAR — scroll shrink + active link spy
-================================================================ */
-const navbar = document.getElementById('navbar');
-const sections = Array.from(document.querySelectorAll('section[id]'));
-const navLinkEls = document.querySelectorAll('.nav-links a[href^="#"]');
-
-function onScroll() {
-  /* Shrink navbar */
-  navbar.classList.toggle('scrolled', window.scrollY > 60);
-
-  /* Active link highlight */
-  const midY = window.scrollY + window.innerHeight * 0.35;
-  let active = null;
-  sections.forEach(sec => {
-    if (sec.offsetTop <= midY) active = sec.id;
-  });
-  navLinkEls.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === `#${active}`);
-  });
+const products = [
+  [
+    "Rolling Shutters",
+    "Shutters",
+    "Galvanised iron shutters for shops, warehouses and commercial entrances.",
+    "Manual or motorised operation",
+    "Custom sizes",
+    "Weather-resistant finish",
+  ],
+  [
+    "Iron Gates",
+    "Gates",
+    "Entrance gates for homes and commercial properties.",
+    "Single or double leaf",
+    "Decorative ironwork",
+    "Anti-corrosion coating",
+  ],
+  [
+    "Railings",
+    "More ironwork",
+    "Balcony and staircase railings for indoor and outdoor spaces.",
+    "Modern or traditional designs",
+    "Powder-coated finish",
+  ],
+  [
+    "Design Shutters",
+    "Shutters",
+    "Decorative metal shutters for boutiques and restaurants.",
+    "Laser-cut patterns",
+    "Choice of finishes",
+  ],
+  [
+    "Kanchi Gates",
+    "Gates",
+    "Traditional iron gates with spear-tip detailing.",
+    "Heavy-gauge iron",
+    "Custom dimensions",
+  ],
+  [
+    "Water Tank Stands",
+    "More ironwork",
+    "Raised tank supports built to suit your tank and site.",
+    "Galvanised coating",
+    "Various capacities",
+  ],
+  [
+    "Angles & Sections",
+    "More ironwork",
+    "Iron sections for building and fabrication.",
+    "Angles, channels and flat bars",
+    "Standard or custom lengths",
+  ],
+  [
+    "Custom Ironwork",
+    "More ironwork",
+    "Bring your sketch or idea to our Jahu workshop.",
+    "Made to measure",
+    "Custom patterns and finishes",
+  ],
+];
+const $ = (selector) => document.querySelector(selector);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const header = $("header");
+function toggleMenu(open) {
+  header.classList.toggle("open", open);
+  $("#menu").setAttribute("aria-expanded", String(open));
+  $("#menu").textContent = open ? "×" : "☰";
 }
-
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll(); // run once on load
-
-
-/* ================================================================
-   2. MOBILE DRAWER
-================================================================ */
-const hamBtn   = document.getElementById('ham-btn');
-const mobDrawer= document.getElementById('mob-drawer');
-let drawerOpen = false;
-
-function openDrawer() {
-  drawerOpen = true;
-  hamBtn.classList.add('open');
-  hamBtn.setAttribute('aria-expanded', 'true');
-  mobDrawer.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeDrawer() {
-  drawerOpen = false;
-  hamBtn.classList.remove('open');
-  hamBtn.setAttribute('aria-expanded', 'false');
-  mobDrawer.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-hamBtn.addEventListener('click', () => drawerOpen ? closeDrawer() : openDrawer());
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
-
-/* Expose to inline onclick */
-window.closeDrawer = closeDrawer;
-
-
-/* ================================================================
-   3. SMOOTH SCROLL for anchor links
-================================================================ */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
-    if (!href || href === '#') return;
-    const target = document.querySelector(href);
-    if (!target) return;
-    e.preventDefault();
-    const offset = parseInt(getComputedStyle(document.documentElement).scrollPaddingTop) || 78;
-    window.scrollTo({ top: target.offsetTop - offset + 1, behavior: 'smooth' });
-  });
+$("#menu").onclick = () => toggleMenu(!header.classList.contains("open"));
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#menu")) toggleMenu(false);
 });
-
-
-/* ================================================================
-   4. SCROLL REVEAL with IntersectionObserver
-================================================================ */
-(function initReveal() {
-  const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(el => el.classList.add('in'));
-    return;
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && header.classList.contains("open")) {
+    toggleMenu(false);
+    $("#menu").focus();
   }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(el => io.observe(el));
-})();
+});
+const sections = all("main section");
+function updateHeader() {
+  header.classList.toggle("solid", scrollY > 32);
+  const current = sections
+    .filter((section) => section.getBoundingClientRect().top <= 115)
+    .pop();
+  all("nav a").forEach((link) =>
+    link.classList.toggle("active", link.hash === "#" + current?.id),
+  );
+}
+window.addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();
 
-
-/* ================================================================
-   5. ANIMATED COUNTERS (hero stats)
-================================================================ */
-(function initCounters() {
-  const targets = document.querySelectorAll('[data-count]');
-  if (!targets.length) return;
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el  = entry.target;
-      const end = parseInt(el.dataset.count);
-      const dur = 1800;
-      const start = performance.now();
-
-      function tick(now) {
-        const t = Math.min((now - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = Math.round(eased * end) + '+';
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-      io.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-
-  targets.forEach(el => io.observe(el));
-})();
-
-
-/* ================================================================
-   6. TESTIMONIAL SLIDER (auto-advance)
-================================================================ */
-(function initTestiSlider() {
-  const track  = document.getElementById('testi-track');
-  const dotsEl = document.getElementById('testi-dots');
-  const prevBtn= document.getElementById('testi-prev');
-  const nextBtn= document.getElementById('testi-next');
-  if (!track) return;
-
-  const slides = Array.from(track.querySelectorAll('.testi-slide'));
-  const total  = slides.length;
-  let current  = 0;
-  let autoTimer;
-
-  /* Build dots */
-  slides.forEach((_, i) => {
-    const d = document.createElement('button');
-    d.className = 'testi-dot' + (i === 0 ? ' active' : '');
-    d.setAttribute('aria-label', `Go to review ${i + 1}`);
-    d.setAttribute('role', 'tab');
-    d.addEventListener('click', () => goTo(i));
-    dotsEl.appendChild(d);
-  });
-
-  function goTo(idx) {
-    current = (idx + total) % total;
-    track.style.transform = `translateX(-${current * 100}%)`;
-    dotsEl.querySelectorAll('.testi-dot').forEach((d, i) => {
-      d.classList.toggle('active', i === current);
-      d.setAttribute('aria-selected', i === current);
-    });
-    resetAuto();
-  }
-
-  function resetAuto() {
-    clearInterval(autoTimer);
-    autoTimer = setInterval(() => goTo(current + 1), 5500);
-  }
-
-  prevBtn.addEventListener('click', () => goTo(current - 1));
-  nextBtn.addEventListener('click', () => goTo(current + 1));
-
-  /* Touch swipe */
-  let tx = 0;
-  track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-  track.addEventListener('touchend',   e => {
-    const dx = tx - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 45) goTo(dx > 0 ? current + 1 : current - 1);
-  }, { passive: true });
-
-  /* Pause on hover/focus */
-  track.parentElement.addEventListener('mouseenter', () => clearInterval(autoTimer));
-  track.parentElement.addEventListener('mouseleave', resetAuto);
-  track.parentElement.addEventListener('focusin',  () => clearInterval(autoTimer));
-  track.parentElement.addEventListener('focusout', resetAuto);
-
-  resetAuto();
-})();
-
-
-/* ================================================================
-   7. PRODUCT CAROUSEL DOTS (mobile)
-================================================================ */
-(function initProdDots() {
-  const grid  = document.getElementById('prod-grid');
-  const dotsEl= document.getElementById('prod-dots');
-  if (!grid || !dotsEl) return;
-
-  const cards = Array.from(grid.querySelectorAll('.prod-card'));
-  if (!cards.length) return;
-
-  /* Only active on mobile (grid becomes flex-scroll) */
-  function isMobile() { return window.innerWidth <= 768; }
-
-  function buildDots() {
-    dotsEl.innerHTML = '';
-    if (!isMobile()) return;
-    cards.forEach((_, i) => {
-      const d = document.createElement('span');
-      if (i === 0) d.classList.add('active');
-      d.setAttribute('role', 'tab');
-      d.setAttribute('aria-label', `Product ${i + 1}`);
-      d.addEventListener('click', () => {
-        cards[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-      });
-      dotsEl.appendChild(d);
-    });
-  }
-
-  function syncDots() {
-    if (!isMobile()) return;
-    const scrollLeft = grid.scrollLeft;
-    const cardWidth  = cards[0].getBoundingClientRect().width + 18; // gap
-    const idx = Math.round(scrollLeft / cardWidth);
-    dotsEl.querySelectorAll('span').forEach((d, i) => d.classList.toggle('active', i === idx));
-  }
-
-  grid.addEventListener('scroll', syncDots, { passive: true });
-  window.addEventListener('resize', buildDots);
-  buildDots();
-})();
-
-
-/* ================================================================
-   8. FEEDBACK FORM — validation + Netlify integration
-================================================================ */
-(function initForm() {
-  const form      = document.getElementById('feedback-form');
-  const submitBtn = document.getElementById('form-submit-btn');
-  const formOk    = document.getElementById('form-ok');
-  if (!form) return;
-
-  /* ── Helper: set field state ── */
-  function setField(fieldId, errId, valid) {
-    const field = document.getElementById(fieldId);
-    const err   = document.getElementById(errId);
-    if (!field || !err) return;
-    field.classList.toggle('err', !valid);
-    field.classList.toggle('ok',   valid);
-    err.classList.toggle('show', !valid);
-  }
-
-  /* ── Validate entire form, returns bool ── */
-  function validate() {
-    let ok = true;
-
-    /* Rating */
-    const ratingOk = [...form.querySelectorAll('[name="rating"]')].some(r => r.checked);
-    const ratingErr = document.getElementById('err-rating');
-    const starGroup = document.getElementById('star-group');
-    if (!ratingOk) {
-      ratingErr.classList.add('show');
-      starGroup.style.outline = '2px solid var(--red)';
-      starGroup.style.outlineOffset = '4px';
-      ok = false;
-    } else {
-      ratingErr.classList.remove('show');
-      starGroup.style.outline = 'none';
-    }
-
-    /* Name */
-    const nameVal = (document.getElementById('f-name').value || '').trim();
-    const nameOk  = nameVal.length >= 2;
-    setField('f-name', 'err-name', nameOk);
-    if (!nameOk) ok = false;
-
-    /* Product */
-    const prodVal = (document.getElementById('f-product').value || '').trim();
-    const prodOk  = prodVal !== '';
-    setField('f-product', 'err-product', prodOk);
-    if (!prodOk) ok = false;
-
-    /* Message */
-    const msgVal = (document.getElementById('f-msg').value || '').trim();
-    const msgOk  = msgVal.length >= 20;
-    setField('f-msg', 'err-msg', msgOk);
-    if (!msgOk) ok = false;
-
-    return ok;
-  }
-
-  /* ── Live validation ── */
-  ['f-name', 'f-product', 'f-msg'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener('input',  () => validate());
-    el.addEventListener('change', () => validate());
-  });
-  form.querySelectorAll('[name="rating"]').forEach(r => {
-    r.addEventListener('change', () => validate());
-  });
-
-  /* ── Keyboard accessibility for star labels ── */
-  form.querySelectorAll('.star-pick label').forEach(lbl => {
-    lbl.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const input = document.getElementById(lbl.getAttribute('for'));
-        if (input) { input.checked = true; input.dispatchEvent(new Event('change')); }
-      }
-    });
-  });
-
-  /* ── Submit handler ── */
-  form.addEventListener('submit', async function (e) {
-    if (!validate()) {
-      e.preventDefault();
-      /* Scroll to first error */
-      const firstErr = form.querySelector('.err, [style*="outline: 2px"]');
-      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    /* On local (file://, localhost) — intercept for UX demo */
-    const isLocal = ['file:', 'localhost', '127.0.0.1'].some(h =>
-      window.location.protocol === 'file:' || window.location.hostname.includes(h)
+all("dialog").forEach((dialog) => {
+  dialog.querySelector(".close").onclick = () => dialog.close();
+  dialog.onclick = (event) => {
+    if (event.target === dialog && !dialog.matches(":hover")) dialog.close();
+  };
+});
+function showProduct(index) {
+  const [name, , description, ...features] = products[index];
+  $("#title").textContent = name;
+  $("#photo").src = "assets/item" + index + ".webp";
+  $("#photo").alt = name;
+  $("#description").textContent = description;
+  $("#features").replaceChildren(
+    ...features.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }),
+  );
+  $("#enquire").onclick = () => {
+    $("#service").value = name;
+    $("#product").close();
+  };
+  $("#product").showModal();
+  $("#product").scrollTop = 0;
+}
+products.forEach(([name, group], index) => {
+  all("select").forEach((select) => select.add(new Option(name, name)));
+  const card = document.createElement("button");
+  card.className = "card";
+  card.dataset.group = group;
+  card.innerHTML =
+    '<div><img loading="lazy" alt="" src="assets/item' +
+    index +
+    '.webp"></div><span aria-hidden="true">↗</span>';
+  card.append(name);
+  card.onclick = () => showProduct(index);
+  $("#gallery").append(card);
+});
+all("#filters button").forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.textContent === "All"));
+  button.onclick = () => {
+    all("#filters button").forEach((item) =>
+      item.setAttribute("aria-pressed", String(item === button)),
     );
-
-    if (isLocal) {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting…';
-
-      await new Promise(r => setTimeout(r, 1300));
-
-      submitBtn.style.display = 'none';
-      formOk.classList.add('show');
-      form.reset();
-
-      /* Remove success styles */
-      form.querySelectorAll('.ok').forEach(el => el.classList.remove('ok'));
-      document.getElementById('star-group').style.outline = 'none';
-
-      setTimeout(() => {
-        submitBtn.style.display = '';
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Feedback';
-        formOk.classList.remove('show');
-      }, 6000);
-    }
-    /* On Netlify → form submits normally via POST; Netlify intercepts */
-  });
-})();
-
-
-/* ================================================================
-   9. PARALLAX on hero bg (subtle, RAF-based)
-================================================================ */
-(function initParallax() {
-  const heroBg = document.querySelector('.hero-bg');
-  if (!heroBg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        if (y < window.innerHeight) {
-          heroBg.style.transform = `translateY(${y * 0.28}px)`;
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-})();
-
-
-/* ================================================================
-   10. PAGE LOAD — remove hidden state
-================================================================ */
-window.addEventListener('load', () => {
-  document.body.classList.add('ready');
-  onScroll();
+    all(".card").forEach((card) => {
+      card.hidden =
+        button.textContent !== "All" &&
+        card.dataset.group !== button.textContent;
+    });
+  };
 });
+
+let first = 0;
+function renderReviews(step) {
+  first = (first + step + testimonials.length) % testimonials.length;
+  $("#quotes").replaceChildren();
+  for (let i = 0; i < 3; i++) {
+    const review = testimonials[(first + i) % testimonials.length];
+    const card = document.createElement("blockquote");
+    card.innerHTML = "<strong>★★★★★</strong><p></p><b></b><small></small>";
+    card.querySelector("p").textContent = "“" + review.text + "”";
+    card.querySelector("b").textContent = review.name;
+    card.querySelector("small").textContent =
+      review.location + " · " + review.product;
+    $("#quotes").append(card);
+  }
+}
+all(".controls button").forEach(
+  (button, i) => (button.onclick = () => renderReviews(i ? 1 : -1)),
+);
+renderReviews(0);
+$("#write").onclick = () => $("#feedback").showModal();
+for (let i = 1; i <= 5; i++) {
+  const label = document.createElement("label");
+  label.innerHTML =
+    '<input type="radio" name="rating" required aria-label="' +
+    i +
+    ' stars" value="' +
+    i +
+    '">★';
+  $("fieldset").append(label);
+}
+$("#feedback textarea").oninput = (event) => {
+  $("output").textContent = event.target.value.length + " / 300";
+  event.target.setCustomValidity(
+    event.target.value.trim() ? "" : "Please enter your review.",
+  );
+};
+const mobile = $("input[type=tel]");
+mobile.oninput = () => {
+  const valid = /^(?:[+]?91|0)?[6-9][0-9]{9}$/.test(
+    mobile.value.replace(/[\s()-]/g, ""),
+  );
+  mobile.setCustomValidity(
+    valid ? "" : "Enter a 10-digit Indian mobile number, optionally with +91.",
+  );
+};
+// Customers send the final message in their chosen app.
+function destination(form, channel) {
+  const data = Object.fromEntries(new FormData(form));
+  const quote = form.id === "quote";
+  const subject = (quote ? "Quote request for " : "Review for ") + data.product;
+  const details = quote
+    ? data.mobile
+    : [data.town, data.rating + "/5 stars"].filter(Boolean).join(" · ");
+  const body = [
+    "Hello Rana Shutters,",
+    subject,
+    data.customer.trim(),
+    details,
+    data.message.trim(),
+  ].join("\n");
+  return channel === "wa"
+    ? "https://wa.me/919418081944?text=" + encodeURIComponent(body)
+    : "mailto:dcrana.jahu@gmail.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+}
+all("form").forEach(
+  (form) =>
+    (form.onsubmit = (event) => {
+      event.preventDefault();
+      const channel = event.submitter?.value || "mail";
+      const url = destination(form, channel);
+      if (channel === "wa") window.open(url, "_blank", "noopener,noreferrer");
+      else location.href = url;
+    }),
+);
+function hours() {
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date());
+  $("#status").textContent =
+    time >= "08:30" && time < "19:00" ? "Open now" : "Closed now";
+}
+hours();
+setInterval(hours, 30000);
+$("#year").textContent = new Date().getFullYear();
